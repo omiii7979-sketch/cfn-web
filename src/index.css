@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #3b5998;
+  --color-primary-light: #e8effa;
+  --color-dark: #1f2937;
+  --color-muted: #6b7280;
+  --color-bg: #f9fafb;
+}
+
+body {
+  @apply bg-bg text-dark font-sans antialiased;
+}
