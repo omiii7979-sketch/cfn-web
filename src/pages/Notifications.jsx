@@ -1,10 +1,10 @@
-import React from 'react';
-import { 
-  Bell, 
-  X, 
-  Eye, 
-  Calendar, 
-  Sparkles, 
+import React, { useState, useEffect } from 'react';
+import {
+  Bell,
+  X,
+  Eye,
+  Calendar,
+  Sparkles,
   Check,
   Mail,
   UserCheck,
@@ -123,17 +123,31 @@ const notificationsData = [
 ];
 
 export default function Notifications({ onClose }) {
+  const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => {
+    requestAnimationFrame(() => setIsOpen(true));
+  }, []);
+
+  const handleClose = () => {
+    setIsOpen(false);
+    setTimeout(onClose, 300);
+  };
+
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-gray-400/50 backdrop-blur-sm" onClick={onClose}>
-      <div 
-        className="relative w-full max-w-md h-full bg-white shadow-2xl flex flex-col"
+    <div
+      className={`fixed inset-0 z-[200] flex justify-end transition-colors duration-300 ${isOpen ? 'bg-gray-400/50 backdrop-blur-sm' : 'bg-transparent'}`}
+      onClick={handleClose}
+    >
+      <div
+        className={`relative w-full max-w-md h-full bg-white shadow-2xl flex flex-col transition-transform duration-300 ease-out ${isOpen ? 'translate-x-0' : 'translate-x-full'}`}
         onClick={(e) => e.stopPropagation()}
       >
-        
-        {/* Close Button (top absolute) */}
-        <button 
+
+        {/* Close Button */}
+        <button
           className="absolute top-4 right-4 text-gray-500 hover:text-gray-800 transition-colors"
-          onClick={onClose}
+          onClick={handleClose}
         >
           <X size={20} />
         </button>
@@ -165,14 +179,15 @@ export default function Notifications({ onClose }) {
 
         {/* Notifications List */}
         <div className="flex-1 overflow-y-auto px-6 py-4 space-y-3">
-          {notificationsData.map((notification) => (
-            <div 
+          {notificationsData.map((notification, index) => (
+            <div
               key={notification.id}
-              className={`relative flex gap-4 p-4 rounded-xl border ${
-                notification.unread 
-                  ? 'border-blue-400 bg-blue-50/50' 
+              className={`relative flex gap-4 p-4 rounded-xl border transition-all duration-300 cursor-pointer overflow-hidden ${
+                notification.unread
+                  ? 'border-blue-400 bg-blue-50/50'
                   : 'border-gray-100 bg-white hover:bg-gray-50/50'
-              } transition-colors cursor-pointer overflow-hidden`}
+              } ${isOpen ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'}`}
+              style={{ transitionDelay: isOpen ? `${100 + index * 40}ms` : '0ms' }}
             >
               {/* Unread blue left accent */}
               {notification.unread && (
@@ -196,7 +211,7 @@ export default function Notifications({ onClose }) {
             </div>
           ))}
         </div>
-        
+
       </div>
     </div>
   );

@@ -2,11 +2,10 @@ import React, { useState } from 'react';
 import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import ProgressBar from '../components/ProgressBar';
-import './OnboardingStep4.css';
 
 export default function OnboardingStep4() {
   const navigate = useNavigate();
-  
+
   const [selectedLanguages, setSelectedLanguages] = useState(['English', 'Hindi']);
   const [selectedSkills, setSelectedSkills] = useState(['Figma', 'MS Excel']);
   const [switchReasons, setSwitchReasons] = useState(['Salary Growth', 'Career Growth']);
@@ -16,12 +15,12 @@ export default function OnboardingStep4() {
 
   const languages = ['English', 'Hindi', 'Marathi', 'Telugu', 'Tamil', 'Kannada', 'Malayalam', 'Gujarati'];
   const toolsAndSkills = [
-    'Figma', 'MS Excel', 'Python', 'Java', 'SQL', 'Photoshop', 'Canva', 
+    'Figma', 'MS Excel', 'Python', 'Java', 'SQL', 'Photoshop', 'Canva',
     'Power BI', 'After Effects', 'None Yet', 'None Yet', 'None Yet'
   ];
 
   const reasons = [
-    'Salary Growth', 'Career Growth', 'Better Role', 'Work-Life Balance', 
+    'Salary Growth', 'Career Growth', 'Better Role', 'Work-Life Balance',
     'Toxic Workplace', 'Remote Opportunity', 'Other'
   ];
 
@@ -34,38 +33,38 @@ export default function OnboardingStep4() {
   };
 
   return (
-    <div className="onboarding-container">
-      <div className="onboarding-content">
-        <div className="onboarding-header">
-          <button className="btn-back" onClick={() => navigate(-1)}>
+    <div className="min-h-screen bg-white flex flex-col px-[10%] py-10 font-['Inter',system-ui,sans-serif] max-md:px-5 max-md:py-8">
+      <div className="max-w-[1100px] w-full mx-auto">
+        <div className="flex justify-between items-center mb-10">
+          <button className="flex items-center gap-2 bg-transparent border-none text-slate-500 text-base font-medium cursor-pointer hover:text-slate-800 transition-colors duration-300" onClick={() => navigate(-1)}>
             <ChevronLeft size={20} />
             Back
           </button>
           <ProgressBar currentStep={4} totalSteps={4} />
         </div>
 
-        <div className="status-tag switch">
-          <span className="dot"></span>
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-5 bg-orange-50 text-orange-500">
+          <span className="w-1.5 h-1.5 bg-orange-500 rounded-full"></span>
           Working · want to switch
         </div>
 
-        <div className="onboarding-title-section">
-          <h1>Skills & switch reason</h1>
-          <p>What does your dream switch look like?</p>
+        <div className="mb-10">
+          <h1 className="text-[32px] text-slate-800 font-bold mb-2">Skills & switch reason</h1>
+          <p className="text-base text-slate-500">What does your dream switch look like?</p>
         </div>
 
-        <div className="skills-form">
+        <div className="flex flex-col gap-10">
           {/* Languages Known */}
-          <div className="skill-section">
-            <div className="section-header">
-              <label>Languages Known</label>
-              <span className="selection-count">{selectedLanguages.length} selected</span>
+          <div className="flex flex-col gap-4">
+            <div className="flex items-baseline gap-3">
+              <label className="text-lg font-semibold text-slate-800">Languages Known</label>
+              <span className="text-sm text-slate-500">{selectedLanguages.length} selected</span>
             </div>
-            <div className="tags-grid">
+            <div className="flex flex-wrap gap-3">
               {languages.map(lang => (
-                <button 
+                <button
                   key={lang}
-                  className={`tag-btn ${selectedLanguages.includes(lang) ? 'selected' : ''}`}
+                  className={`px-[18px] py-2 border-[1.5px] rounded-full text-sm font-medium cursor-pointer transition-all duration-300 ${selectedLanguages.includes(lang) ? 'border-[#3b5998] bg-[#e8effa] text-[#3b5998] font-semibold' : 'border-slate-200 bg-white text-slate-500 hover:border-slate-300 hover:bg-slate-50'}`}
                   onClick={() => toggleSelection(lang, selectedLanguages, setSelectedLanguages)}
                 >
                   {lang}
@@ -75,16 +74,16 @@ export default function OnboardingStep4() {
           </div>
 
           {/* Your skills and tools */}
-          <div className="skill-section">
-            <div className="section-header">
-              <label>Your skills and tools</label>
-              <span className="selection-count">{selectedSkills.length} selected</span>
+          <div className="flex flex-col gap-4">
+            <div className="flex items-baseline gap-3">
+              <label className="text-lg font-semibold text-slate-800">Your skills and tools</label>
+              <span className="text-sm text-slate-500">{selectedSkills.length} selected</span>
             </div>
-            <div className="tags-grid">
+            <div className="flex flex-wrap gap-3">
               {toolsAndSkills.map((tool, idx) => (
-                <button 
+                <button
                   key={`${tool}-${idx}`}
-                  className={`tag-btn ${selectedSkills.includes(tool) ? 'selected' : ''}`}
+                  className={`px-[18px] py-2 border-[1.5px] rounded-full text-sm font-medium cursor-pointer transition-all duration-300 ${selectedSkills.includes(tool) ? 'border-[#3b5998] bg-[#e8effa] text-[#3b5998] font-semibold' : 'border-slate-200 bg-white text-slate-500 hover:border-slate-300 hover:bg-slate-50'}`}
                   onClick={() => tool !== 'None Yet' && toggleSelection(tool, selectedSkills, setSelectedSkills)}
                 >
                   {tool}
@@ -94,16 +93,16 @@ export default function OnboardingStep4() {
           </div>
 
           {/* Why do you want to switch? */}
-          <div className="skill-section">
-            <div className="section-header">
-              <label>Why do you want to switch?</label>
-              <span className="selection-count">{switchReasons.length} selected</span>
+          <div className="flex flex-col gap-4">
+            <div className="flex items-baseline gap-3">
+              <label className="text-lg font-semibold text-slate-800">Why do you want to switch?</label>
+              <span className="text-sm text-slate-500">{switchReasons.length} selected</span>
             </div>
-            <div className="tags-grid">
+            <div className="flex flex-wrap gap-3">
               {reasons.map(reason => (
-                <button 
+                <button
                   key={reason}
-                  className={`tag-btn ${switchReasons.includes(reason) ? 'selected' : ''}`}
+                  className={`px-[18px] py-2 border-[1.5px] rounded-full text-sm font-medium cursor-pointer transition-all duration-300 ${switchReasons.includes(reason) ? 'border-[#3b5998] bg-[#e8effa] text-[#3b5998] font-semibold' : 'border-slate-200 bg-white text-slate-500 hover:border-slate-300 hover:bg-slate-50'}`}
                   onClick={() => toggleSelection(reason, switchReasons, setSwitchReasons)}
                 >
                   {reason}
@@ -113,69 +112,74 @@ export default function OnboardingStep4() {
           </div>
 
           {/* Certifications */}
-          <div className="skill-section">
-            <label>Certifications (if any)</label>
-            <div className="location-input-wrapper">
-              <input 
-                type="text" 
-                placeholder="e.g. Google Analyst, AWS Cloud" 
+          <div className="flex flex-col gap-4">
+            <label className="text-lg font-semibold text-slate-800">Certifications (if any)</label>
+            <div className="w-full max-w-[500px]">
+              <input
+                type="text"
+                placeholder="e.g. Google Analyst, AWS Cloud"
                 value={certifications}
                 onChange={(e) => setCertifications(e.target.value)}
+                className="w-full px-5 py-4 bg-slate-50 border-[1.5px] border-transparent rounded-xl text-[15px] text-slate-800 transition-all duration-300 focus:outline-none focus:bg-white focus:border-[#3b5998] focus:shadow-[0_0_0_4px_rgba(59,89,152,0.1)]"
               />
             </div>
           </div>
 
           {/* Smart Fields */}
-          <div className="smart-fields-group">
-            <div className="skill-section confidence-level-section">
-              <div className="smart-field-label">
-                <Star size={16} fill="var(--color-primary)" className="star-icon" />
-                <span>Smart field - Are you actively looking or just exploring?</span>
+          <div className="flex flex-col gap-5">
+            <div className="flex flex-col gap-4 bg-slate-50 p-6 rounded-2xl border border-slate-100">
+              <div className="flex items-center gap-2">
+                <Star size={16} fill="#3b5998" className="text-[#3b5998]" />
+                <span className="text-sm font-semibold text-slate-800">Smart field - Are you actively looking or just exploring?</span>
               </div>
-              <div className="radio-group-horizontal flex-scroll">
+              <div className="flex gap-3 mt-2.5">
                 {[
                   { label: 'Actively Looking', id: 'active' },
                   { label: 'Just Exploring', id: 'exploring' }
                 ].map(item => (
-                  <div 
+                  <div
                     key={item.id}
-                    className={`radio-card outline ${searchStatus === item.label ? 'selected' : ''}`}
+                    className={`flex items-center gap-2.5 px-6 py-2.5 border-[1.5px] rounded-xl cursor-pointer transition-all duration-300 bg-white flex-1 max-w-[250px] ${searchStatus === item.label ? 'border-[#3b5998] bg-[#e8effa]' : 'border-slate-200'}`}
                     onClick={() => setSearchStatus(item.label)}
                   >
-                    <div className={`radio-circle ${searchStatus === item.label ? 'checked' : ''}`}></div>
-                    <span>{item.label}</span>
+                    <div className={`w-4 h-4 border-[1.5px] rounded-full flex items-center justify-center ${searchStatus === item.label ? 'border-[#3b5998] bg-[#3b5998]' : 'border-slate-300'}`}>
+                      {searchStatus === item.label && <span className="w-1.5 h-1.5 bg-white rounded-full"></span>}
+                    </div>
+                    <span className={`text-sm font-medium ${searchStatus === item.label ? 'text-slate-800 font-semibold' : 'text-slate-500'}`}>{item.label}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="skill-section confidence-level-section">
-              <div className="smart-field-label">
-                <Star size={16} fill="var(--color-primary)" className="star-icon" />
-                <span>Smart field - Open to urgent joining?</span>
+            <div className="flex flex-col gap-4 bg-slate-50 p-6 rounded-2xl border border-slate-100">
+              <div className="flex items-center gap-2">
+                <Star size={16} fill="#3b5998" className="text-[#3b5998]" />
+                <span className="text-sm font-semibold text-slate-800">Smart field - Open to urgent joining?</span>
               </div>
-              <div className="radio-group-horizontal flex-scroll">
+              <div className="flex gap-3 mt-2.5">
                 {[
                   { label: 'Immediate', id: 'immediate' },
                   { label: 'Within 30 Days', id: '30days' },
                   { label: 'On Notice', id: 'notice' }
                 ].map(item => (
-                  <div 
+                  <div
                     key={item.id}
-                    className={`radio-card outline ${joiningStatus === item.label ? 'selected' : ''}`}
+                    className={`flex items-center gap-2.5 px-6 py-2.5 border-[1.5px] rounded-xl cursor-pointer transition-all duration-300 bg-white flex-1 max-w-[250px] ${joiningStatus === item.label ? 'border-[#3b5998] bg-[#e8effa]' : 'border-slate-200'}`}
                     onClick={() => setJoiningStatus(item.label)}
                   >
-                    <div className={`radio-circle ${joiningStatus === item.label ? 'checked' : ''}`}></div>
-                    <span>{item.label}</span>
+                    <div className={`w-4 h-4 border-[1.5px] rounded-full flex items-center justify-center ${joiningStatus === item.label ? 'border-[#3b5998] bg-[#3b5998]' : 'border-slate-300'}`}>
+                      {joiningStatus === item.label && <span className="w-1.5 h-1.5 bg-white rounded-full"></span>}
+                    </div>
+                    <span className={`text-sm font-medium ${joiningStatus === item.label ? 'text-slate-800 font-semibold' : 'text-slate-500'}`}>{item.label}</span>
                   </div>
                 ))}
               </div>
             </div>
           </div>
 
-          <div className="onboarding-footer flex-end">
-            <button 
-              className="btn-primary-build"
+          <div className="flex justify-end mt-10">
+            <button
+              className="flex items-center gap-2.5 px-[50px] py-4 bg-[#3b5998] text-white border-none rounded-[14px] text-base font-bold cursor-pointer transition-all duration-300 shadow-[0_4px_25px_rgba(59,89,152,0.25)] hover:bg-[#2d4373] hover:-translate-y-0.5 hover:shadow-[0_6px_30px_rgba(59,89,152,0.35)] mt-5"
               onClick={() => navigate('/onboarding/analyzing')}
             >
               Build My Career Plan

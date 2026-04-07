@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Check, Loader2, Circle } from 'lucide-react';
+import { Check, Circle } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import './AnalyzingProfile.css';
 
 export default function AnalyzingProfile() {
   const [progress, setProgress] = useState(0);
@@ -17,7 +16,7 @@ export default function AnalyzingProfile() {
       setProgress((oldProgress) => {
         if (oldProgress === 100) {
           clearInterval(timer);
-          setTimeout(() => navigate('/'), 1500); // Redirect to dashboard after 1.5s
+          setTimeout(() => navigate('/home'), 1500);
           return 100;
         }
         const diff = Math.random() * 15;
@@ -41,35 +40,35 @@ export default function AnalyzingProfile() {
   }, [progress]);
 
   return (
-    <div className="analyzing-container">
-      <div className="analyzing-content">
-        <div className="check-icon-wrapper">
-          <div className="check-icon-bg">
+    <div className="min-h-screen bg-white flex items-center justify-center font-['Inter',system-ui,sans-serif] p-5">
+      <div className="max-w-[600px] w-full text-center flex flex-col items-center gap-8">
+        <div className="mb-5">
+          <div className="w-[90px] h-[90px] bg-[#3b5998] rounded-full flex items-center justify-center shadow-[0_10px_30px_rgba(59,89,152,0.2)] animate-pulse">
             <Check size={48} color="white" strokeWidth={3} />
           </div>
         </div>
 
-        <div className="analyzing-header">
-          <h1>Analyzing Your Profile</h1>
-          <p>Building your personalized roadmap...</p>
+        <div>
+          <h1 className="text-[32px] text-slate-800 font-bold mb-2 max-sm:text-[26px]">Analyzing Your Profile</h1>
+          <p className="text-base text-slate-500">Building your personalized roadmap...</p>
         </div>
 
-        <div className="analyzing-progress-section">
-          <div className="analyzing-progress-bar">
-            <div className="analyzing-progress-fill" style={{ width: `${progress}%` }}></div>
+        <div className="w-full max-w-[400px] flex flex-col gap-3 items-center">
+          <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+            <div className="h-full bg-[#3b5998] rounded-full transition-[width] duration-400 ease-out" style={{ width: `${progress}%` }}></div>
           </div>
-          <span className="progress-percentage">{Math.round(progress)}%</span>
+          <span className="text-sm text-[#3b5998] font-bold">{Math.round(progress)}%</span>
         </div>
 
-        <div className="status-items-list">
+        <div className="w-full max-w-[450px] flex flex-col gap-4">
           {status.map((item) => (
-            <div key={item.id} className={`status-item ${item.state}`}>
-              <div className="status-icon">
-                {item.state === 'completed' && <Check size={18} className="icon-check" />}
-                {item.state === 'loading' && <div className="spinner"></div>}
-                {item.state === 'pending' && <Circle size={18} className="icon-pending" />}
+            <div key={item.id} className={`flex items-center gap-4 px-5 py-4 rounded-xl text-left transition-all duration-300 ${item.state === 'completed' ? 'bg-green-50 text-green-800' : item.state === 'loading' ? 'bg-amber-50 text-amber-800' : 'bg-slate-50'}`}>
+              <div className="flex items-center justify-center">
+                {item.state === 'completed' && <Check size={18} className="text-green-500" />}
+                {item.state === 'loading' && <div className="w-[18px] h-[18px] border-2 border-amber-500 border-t-transparent rounded-full animate-spin"></div>}
+                {item.state === 'pending' && <Circle size={18} className="text-gray-300" />}
               </div>
-              <span className="status-text">{item.text}</span>
+              <span className="text-[15px] font-medium">{item.text}</span>
             </div>
           ))}
         </div>

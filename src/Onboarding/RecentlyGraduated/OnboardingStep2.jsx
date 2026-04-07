@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import ProgressBar from '../components/ProgressBar';
-import './OnboardingStep2.css';
 
 export default function OnboardingStep2() {
   const navigate = useNavigate();
@@ -20,68 +19,71 @@ export default function OnboardingStep2() {
   const isFormValid = formData.degree && formData.graduationYear;
 
   return (
-    <div className="onboarding-container">
-      <div className="onboarding-content">
-        <div className="onboarding-header">
-          <button className="btn-back" onClick={() => navigate(-1)}>
+    <div className="min-h-screen bg-white flex flex-col px-[10%] py-10 font-['Inter',system-ui,sans-serif] max-md:px-5 max-md:py-8">
+      <div className="max-w-[1100px] w-full mx-auto">
+        <div className="flex justify-between items-center mb-10">
+          <button className="flex items-center gap-2 bg-transparent border-none text-slate-500 text-base font-medium cursor-pointer hover:text-slate-800 transition-colors duration-300" onClick={() => navigate(-1)}>
             <ChevronLeft size={20} />
             Back
           </button>
           <ProgressBar currentStep={2} totalSteps={4} />
         </div>
 
-        <div className="status-tag graduated">
-          <span className="dot"></span>
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-5 bg-green-50 text-green-500">
+          <span className="w-1.5 h-1.5 bg-green-500 rounded-full"></span>
           Recently graduated
         </div>
 
-        <div className="onboarding-title-section">
-          <h1>Your Education</h1>
-          <p>Tell us about your degree.</p>
+        <div className="mb-10">
+          <h1 className="text-4xl text-slate-800 font-bold mb-2">Your Education</h1>
+          <p className="text-base text-slate-500">Tell us about your degree.</p>
         </div>
 
-        <form className="onboarding-form" onSubmit={(e) => { e.preventDefault(); navigate('/onboarding/graduated/step-3'); }}>
-          <div className="form-grid">
-            <div className="form-group full-width">
-              <label>Degree / stream</label>
-              <input 
-                type="text" 
+        <form className="flex flex-col gap-8" onSubmit={(e) => { e.preventDefault(); navigate('/onboarding/graduated/step-3'); }}>
+          <div className="grid grid-cols-2 gap-8 max-md:grid-cols-1">
+            <div className="flex flex-col gap-2.5 col-span-1">
+              <label className="text-sm font-semibold text-slate-700">Degree / stream</label>
+              <input
+                type="text"
                 name="degree"
-                placeholder="B.com - Commerce" 
+                placeholder="B.com - Commerce"
                 value={formData.degree}
                 onChange={handleChange}
-                required 
+                required
+                className="px-5 py-4 bg-slate-50 border-[1.5px] border-transparent rounded-xl text-[15px] text-slate-800 transition-all duration-300 focus:outline-none focus:bg-white focus:border-[#3b5998] focus:shadow-[0_0_0_4px_rgba(59,89,152,0.1)]"
               />
             </div>
 
-            <div className="form-group">
-              <label>Graduation Year</label>
-              <input 
-                type="text" 
+            <div className="flex flex-col gap-2.5">
+              <label className="text-sm font-semibold text-slate-700">Graduation Year</label>
+              <input
+                type="text"
                 name="graduationYear"
-                placeholder="2020" 
+                placeholder="2020"
                 value={formData.graduationYear}
                 onChange={handleChange}
-                required 
+                required
+                className="px-5 py-4 bg-slate-50 border-[1.5px] border-transparent rounded-xl text-[15px] text-slate-800 transition-all duration-300 focus:outline-none focus:bg-white focus:border-[#3b5998] focus:shadow-[0_0_0_4px_rgba(59,89,152,0.1)]"
               />
             </div>
 
-            <div className="form-group full-width">
-              <label>CGPA / percentage (optional)</label>
-              <input 
-                type="text" 
+            <div className="flex flex-col gap-2.5 col-span-1">
+              <label className="text-sm font-semibold text-slate-700">CGPA / percentage (optional)</label>
+              <input
+                type="text"
                 name="cgpa"
-                placeholder="e.g. 7.8 CGPA or 72%" 
+                placeholder="e.g. 7.8 CGPA or 72%"
                 value={formData.cgpa}
                 onChange={handleChange}
+                className="px-5 py-4 bg-slate-50 border-[1.5px] border-transparent rounded-xl text-[15px] text-slate-800 transition-all duration-300 focus:outline-none focus:bg-white focus:border-[#3b5998] focus:shadow-[0_0_0_4px_rgba(59,89,152,0.1)]"
               />
             </div>
           </div>
 
-          <div className="onboarding-footer flex-end">
-            <button 
+          <div className="flex justify-end mt-5">
+            <button
               type="submit"
-              className={`btn-next ${isFormValid ? 'active' : ''}`}
+              className={`flex items-center gap-2.5 px-[50px] py-3.5 text-white border-none rounded-xl text-base font-semibold transition-all duration-300 ${isFormValid ? 'bg-[#3b5998] cursor-pointer shadow-[0_4px_20px_rgba(59,89,152,0.15)] hover:bg-[#2d4373] hover:-translate-y-0.5' : 'bg-slate-300 cursor-not-allowed'}`}
               disabled={!isFormValid}
             >
               Next

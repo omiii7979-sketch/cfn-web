@@ -5,7 +5,7 @@ export default function ReadinessBreakdown({ onBack }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-500/60 backdrop-blur-sm p-4" onClick={onBack}>
       <div 
-        className="w-full max-w-5xl bg-white rounded-2xl shadow-2xl overflow-y-auto max-h-[90vh] relative flex flex-col"
+        className="w-full bg-white rounded-2xl shadow-2xl overflow-y-auto max-h-[90vh] relative flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close specific button in absolute top-right, standard for modals */}

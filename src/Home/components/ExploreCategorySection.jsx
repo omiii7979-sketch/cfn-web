@@ -1,6 +1,5 @@
 import React from 'react';
 import { Code, Megaphone, PenTool, TrendingUp, DollarSign } from 'lucide-react';
-import '../Home.css';
 
 export default function ExploreCategorySection() {
   const categories = [
@@ -12,15 +11,15 @@ export default function ExploreCategorySection() {
   ];
 
   return (
-    <section className="explore-category-section">
-      <h3 className="section-title">Explore by Category</h3>
-      <p className="section-subtitle">Find opportunities across different industries</p>
-      <div className="category-scroll">
+    <section className="mb-12">
+      <h3 className="text-2xl font-semibold text-gray-800 mb-2">Explore by Category</h3>
+      <p className="text-gray-500 text-[0.95rem] mb-6">Find opportunities across different industries</p>
+      <div className="flex gap-5 overflow-x-auto pb-2.5 scrollbar-thin scrollbar-thumb-gray-200">
         {categories.map((cat, idx) => (
-          <div className="category-card" key={idx}>
-            <div className="category-icon">{cat.icon}</div>
-            <h4>{cat.title}</h4>
-            <p>{cat.desc}</p>
+          <div className="min-w-[200px] bg-white border border-gray-200 p-5 rounded-xl shadow-sm" key={idx}>
+            <div className="bg-[#e8effa] w-10 h-10 flex items-center justify-center rounded-lg text-[#3b5998] mb-4">{cat.icon}</div>
+            <h4 className="font-semibold mb-1">{cat.title}</h4>
+            <p className="text-gray-500 text-sm">{cat.desc}</p>
           </div>
         ))}
       </div>

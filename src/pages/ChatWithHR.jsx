@@ -27,16 +27,16 @@ export default function ChatWithHR() {
   ];
 
   return (
-    <div className="max-w-7xl mx-auto px-6 py-8">
+    <div className="mx-[300px] py-8">
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-gray-900 mb-1">Chat with HR / Recruiter</h1>
         <p className="text-gray-500 text-sm">Instantly connect with the hiring team</p>
       </div>
 
-      <div className="flex h-[750px] bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div className="flex bg-white overflow-hidden h-[80vh]">
         
         {/* Left Sidebar */}
-        <div className="w-80 border-r border-gray-200 flex flex-col bg-white">
+        <div className="w-80 flex flex-col bg-white">
           <div className="p-4 border-b border-gray-100">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
@@ -104,7 +104,7 @@ export default function ChatWithHR() {
 
             {chatHistory.map((chat) => (
               <div key={chat.id} className={`flex ${chat.sender === 'me' ? 'justify-end' : 'justify-start'}`}>
-                <div className={`max-w-[70%] ${chat.sender === 'me' ? 'items-end' : 'items-start'} flex-col flex`}>
+                <div className={`${chat.sender === 'me' ? 'items-end' : 'items-start'} flex-col flex`}>
                   
                   {chat.isImage ? (
                     <div className="bg-gray-300 w-64 h-40 rounded-lg mb-1 animate-pulse"></div>
